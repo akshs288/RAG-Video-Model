@@ -18,27 +18,29 @@ def create_embedd(text_chunk):
         "input":text_chunk
     })
     final_embedding = req.json()["embeddings"]
-    return final_embedding
+    return (final_embedding)
+
+# create_embedd([" we have seen in our very first video that we can embed videos in html"," today i will tell you how to auto play the video"])
 
 main_embeddings = []
-chunk_id = 0
+chunk_id = 1
 
 for i in file_path:
     with open(i) as f:
         i = i.stem     # stem attribute returns filename without extension
-        refined_file_name = i.split(".")[0].split(" ")[1]
-        number_audio = i.split(" ")[0]
-        all_data = json.load(f)  # Fetched as List of dictionary
-
-        all_chunks = [i["text"] for i in all_data]
+        file_name = i.split("/")[-1]
+        all_data = json.load(f)
+        all_embeddings = create_embedd([chunk_["text"] for chunk_ in all_data["Chunks"]])
         
-        all_embeddings = create_embedd(all_chunks)    # List of list for each chunk its embeddings
+        for i,chunk in enumerate(all_data["Chunks"]):
+            chunk['title'] = file_name
+            chunk['number'] = chunk_id
+            chunk['Embeddings'] = all_embeddings[i]
+            main_embeddings.append(chunk)
 
-        for j,text in enumerate(all_data):
-            text['Id'] = number_audio
-            text["Embedding"] = all_embeddings[j]
-            chunk_id += 1
-            main_embeddings.append(text)
+    chunk_id += 1
+
+# print(main_embeddings)
 
 df = pd.DataFrame.from_records(main_embeddings)
 print(df)

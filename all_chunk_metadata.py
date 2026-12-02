@@ -11,7 +11,7 @@ for audio_refine in all_refine_audio:
     transcribe_obj = model.transcribe(
         f"D:\All Coding files\RAG-Video-Model\Refined Audios\{audio_refine}",
         task="translate",
-    )
+    )         # This is translating the voice into json format
 
     l.append(transcribe_obj)
 
