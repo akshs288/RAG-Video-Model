@@ -33,6 +33,10 @@ with open(r"D:\All Coding files\RAG-Video-Model\ouput.json") as f:
         main_d["Chunks"] = chunk_l
         main_d["Full Text"] = i['text']
 
-    print(main_d)
+all_json_chunk = os.listdir(r"D:\All Coding files\RAG-Video-Model\All_JSON_chunks")
+
+for json_file in all_json_chunk:
+    with open(json_file,"w") as f:
+        json.dump(main_d,f)
 
 
