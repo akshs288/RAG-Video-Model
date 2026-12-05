@@ -1,8 +1,10 @@
 import requests
 import os
 import json
+import numpy as np
 from pathlib import Path
 import pandas as pd
+from sklearn.metrics.pairwise import cosine_similarity
 
 json_folder = Path(r"D:\All Coding files\RAG-Video-Model\All_JSON_chunks")
 all_json_file = os.listdir(json_folder)
@@ -45,6 +47,8 @@ for i in file_path:
 df = pd.DataFrame.from_records(main_embeddings)
 
 input_question = input("Enter Question for that you want to see video: ")
-question_embedd = create_embedd([input_question])   # These are the embeddings of question that user input
-print(question_embedd)
+question_embedd = create_embedd([input_question])[0]   # These are the embeddings of question that user input
+
+similarity = cosine_similarity(np.vstack(df["Embeddings"]),[question_embedd])
+
 
