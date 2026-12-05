@@ -43,5 +43,8 @@ for i in file_path:
 # print(main_embeddings)
 
 df = pd.DataFrame.from_records(main_embeddings)
-print(df)
+
+input_question = input("Enter Question for that you want to see video: ")
+question_embedd = create_embedd([input_question])   # These are the embeddings of question that user input
+print(question_embedd)
 
